@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathe Quiz - Khaedus Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .quiz-area {
+            margin: 30px 0;
+            min-height: 200px;
+        }
+        
+        .question {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 30px 0;
+        }
+        
+        .answer-input {
+            padding: 10px 15px;
+            font-size: 1.3rem;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            width: 200px;
+            text-align: center;
+        }
+        
+        .game-button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 10px;
+        }
+        
+        .game-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 30px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .stat-item {
+            padding: 10px 20px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .difficulty-selector {
+            margin: 20px 0;
+        }
+        
+        .difficulty-btn {
+            padding: 8px 20px;
+            margin: 0 5px;
+            font-size: 1rem;
+            border: 2px solid #3498db;
+            background-color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <h1>Mathe Quiz</h1>
+            <p>Teste deine Rechenfertigkeiten!</p>
+            
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" onclick="setDifficulty('leicht')">Leicht</button>
+                <button class="difficulty-btn" onclick="setDifficulty('mittel')">Mittel</button>
+                <button class="difficulty-btn" onclick="setDifficulty('schwer')">Schwer</button>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">Frage: <span id="questionNum">1</span>/10</div>
+                <div class="stat-item">Richtig: <span id="correct">0</span></div>
+                <div class="stat-item">Falsch: <span id="wrong">0</span></div>
+            </div>
+            
+            <div class="quiz-area">
+                <div id="question" class="question"></div>
+                <input type="number" id="answerInput" class="answer-input" placeholder="Deine Antwort">
+                <br>
+                <button onclick="checkAnswer()" class="game-button">Prüfen</button>
+            </div>
+            
+            <div id="feedback" class="feedback"></div>
+            
+            <button onclick="resetQuiz()" class="game-button" style="background-color: #95a5a6;">Neu starten</button>
+            
+            <a href="index.html" class="back-link">← Zurück zur Spielesammlung</a>
+        </div>
+    </div>
+    
+    <script>
+        let difficulty = 'leicht';
+        let currentQuestion = 1;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let correctResult = 0;
+        let num1, num2, operation;
+        
+        function setDifficulty(level) {
+            difficulty = level;
+            document.querySelectorAll('.difficulty-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            resetQuiz();
+        }
+        
+        function generateQuestion() {
+            const operations = ['+', '-', '×', '÷'];
+            
+            if (difficulty === 'leicht') {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * 10) + 1;
+                operation = operations[Math.floor(Math.random() * 2)];
+            } else if (difficulty === 'mittel') {
+                num1 = Math.floor(Math.random() * 50) + 1;
+                num2 = Math.floor(Math.random() * 20) + 1;
+                operation = operations[Math.floor(Math.random() * 3)];
+            } else {
+                num1 = Math.floor(Math.random() * 100) + 1;
+                num2 = Math.floor(Math.random() * 50) + 1;
+                operation = operations[Math.floor(Math.random() * 4)];
+            }
+            
+            if (operation === '÷') {
+                num1 = num1 * num2;
+            }
+            
+            switch(operation) {
+                case '+': correctResult = num1 + num2; break;
+                case '-': correctResult = num1 - num2; break;
+                case '×': correctResult = num1 * num2; break;
+                case '÷': correctResult = num1 / num2; break;
+            }
+            
+            document.getElementById('question').textContent = `${num1} ${operation} ${num2} = ?`;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').focus();
+        }
+        
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            const feedbackEl = document.getElementById('feedback');
+            
+            if (isNaN(userAnswer)) {
+                feedbackEl.textContent = 'Bitte gib eine Zahl ein!';
+                feedbackEl.style.color = '#e74c3c';
+                return;
+            }
+            
+            if (userAnswer === correctResult) {
+                feedbackEl.textContent = '✅ Richtig!';
+                feedbackEl.style.color = '#27ae60';
+                correctAnswers++;
+                document.getElementById('correct').textContent = correctAnswers;
+            } else {
+                feedbackEl.textContent = `❌ Falsch! Die richtige Antwort ist ${correctResult}`;
+                feedbackEl.style.color = '#e74c3c';
+                wrongAnswers++;
+                document.getElementById('wrong').textContent = wrongAnswers;
+            }
+            
+            currentQuestion++;
+            
+            if (currentQuestion <= 10) {
+                document.getElementById('questionNum').textContent = currentQuestion;
+                setTimeout(() => {
+                    document.getElementById('feedback').textContent = '';
+                    generateQuestion();
+                }, 2000);
+            } else {
+                setTimeout(() => {
+                    const percentage = (correctAnswers / 10 * 100).toFixed(0);
+                    alert(`Quiz beendet! Du hast ${correctAnswers} von 10 Fragen richtig beantwortet (${percentage}%)!`);
+                    resetQuiz();
+                }, 2000);
+            }
+        }
+        
+        function resetQuiz() {
+            currentQuestion = 1;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            document.getElementById('questionNum').textContent = 1;
+            document.getElementById('correct').textContent = 0;
+            document.getElementById('wrong').textContent = 0;
+            document.getElementById('feedback').textContent = '';
+            generateQuestion();
+        }
+        
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+        
+        generateQuestion();
+    </script>
+</body>
+</html>

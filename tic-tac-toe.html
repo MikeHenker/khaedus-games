@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Khaedus Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            margin: 30px auto;
+            width: fit-content;
+        }
+        
+        .cell {
+            width: 100px;
+            height: 100px;
+            background-color: #ecf0f1;
+            border: 3px solid #3498db;
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cell:hover {
+            background-color: #d5dbdd;
+        }
+        
+        .cell.disabled {
+            cursor: not-allowed;
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-height: 40px;
+        }
+        
+        .game-button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .game-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <h1>Tic Tac Toe</h1>
+            <p>Versuche drei X in einer Reihe zu bekommen!</p>
+            
+            <div id="board" class="board">
+                <div class="cell" onclick="makeMove(0)"></div>
+                <div class="cell" onclick="makeMove(1)"></div>
+                <div class="cell" onclick="makeMove(2)"></div>
+                <div class="cell" onclick="makeMove(3)"></div>
+                <div class="cell" onclick="makeMove(4)"></div>
+                <div class="cell" onclick="makeMove(5)"></div>
+                <div class="cell" onclick="makeMove(6)"></div>
+                <div class="cell" onclick="makeMove(7)"></div>
+                <div class="cell" onclick="makeMove(8)"></div>
+            </div>
+            
+            <div id="message" class="message">Du bist X - mache deinen Zug!</div>
+            
+            <button onclick="resetGame()" class="game-button">Neu starten</button>
+            
+            <a href="index.html" class="back-link">← Zurück zur Spielesammlung</a>
+        </div>
+    </div>
+    
+    <script>
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+        
+        function makeMove(index) {
+            if (board[index] !== '' || !gameActive || currentPlayer === 'O') return;
+            
+            board[index] = 'X';
+            document.querySelectorAll('.cell')[index].textContent = 'X';
+            
+            if (checkWin('X')) {
+                document.getElementById('message').textContent = '🎉 Du hast gewonnen!';
+                document.getElementById('message').style.color = '#27ae60';
+                gameActive = false;
+                return;
+            }
+            
+            if (board.every(cell => cell !== '')) {
+                document.getElementById('message').textContent = 'Unentschieden!';
+                document.getElementById('message').style.color = '#7f8c8d';
+                gameActive = false;
+                return;
+            }
+            
+            currentPlayer = 'O';
+            document.getElementById('message').textContent = 'Computer macht seinen Zug...';
+            
+            setTimeout(computerMove, 500);
+        }
+        
+        function computerMove() {
+            const emptyCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+            
+            if (emptyCells.length === 0) return;
+            
+            const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+            board[randomIndex] = 'O';
+            document.querySelectorAll('.cell')[randomIndex].textContent = 'O';
+            
+            if (checkWin('O')) {
+                document.getElementById('message').textContent = '😢 Computer hat gewonnen!';
+                document.getElementById('message').style.color = '#e74c3c';
+                gameActive = false;
+                return;
+            }
+            
+            if (board.every(cell => cell !== '')) {
+                document.getElementById('message').textContent = 'Unentschieden!';
+                document.getElementById('message').style.color = '#7f8c8d';
+                gameActive = false;
+                return;
+            }
+            
+            currentPlayer = 'X';
+            document.getElementById('message').textContent = 'Du bist dran!';
+            document.getElementById('message').style.color = '#333';
+        }
+        
+        function checkWin(player) {
+            return winPatterns.some(pattern => 
+                pattern.every(index => board[index] === player)
+            );
+        }
+        
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            document.querySelectorAll('.cell').forEach(cell => cell.textContent = '');
+            document.getElementById('message').textContent = 'Du bist X - mache deinen Zug!';
+            document.getElementById('message').style.color = '#333';
+        }
+    </script>
+</body>
+</html>

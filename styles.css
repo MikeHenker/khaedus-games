@@ -1,0 +1,288 @@
+/* ============================================
+   GLOBAL RESET AND BASE STYLES
+   ============================================ */
+
+/* 
+   * (Universal Selector) - Applies to ALL elements on the page
+   box-sizing: border-box - Makes width/height include padding and border
+   This makes sizing elements much easier and predictable
+*/
+* {
+    margin: 0;              /* Removes default margin from all elements */
+    padding: 0;             /* Removes default padding from all elements */
+    box-sizing: border-box; /* Width/height now includes padding & border */
+}
+
+/* 
+   Body Element - The main container for all visible content
+   Sets up the base font and background for the entire page
+*/
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    /* ^ Uses system fonts for fast loading and native look on each OS */
+    
+    line-height: 1.6;       /* Space between lines of text (1.6x the font size) */
+    color: #333;            /* Dark gray text color (easier on eyes than pure black) */
+    background-color: #f5f5f5; /* Light gray background for subtle contrast */
+    padding: 20px;          /* Space around the body content (inside the body) */
+}
+
+
+/* ============================================
+   CONTAINER - Main Content Wrapper
+   ============================================ */
+
+/* 
+   Container - Centers and constrains the width of our content
+   This creates a nice reading experience and responsive layout
+*/
+.container {
+    max-width: 900px;       /* Maximum width - won't grow beyond 900px */
+    margin: 0 auto;         /* 0 top/bottom, auto left/right = horizontal centering */
+    background-color: #ffffff; /* White background for content area */
+    padding: 40px;          /* Space inside the container around content */
+    border-radius: 8px;     /* Rounded corners (8px radius) */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+    /* ^ Shadow: 0px horizontal, 2px down, 10px blur, black at 10% opacity */
+}
+
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+/* 
+   Header - Top section with main title and subtitle
+   text-align centers all text inside this element
+*/
+.header {
+    text-align: center;     /* Centers all text horizontally */
+    margin-bottom: 40px;    /* Space below header before next section */
+}
+
+/* 
+   H1 - Main heading (largest text on page)
+*/
+.header h1 {
+    font-size: 2.5rem;      /* 2.5x the root font size (usually 16px, so 40px) */
+    color: #2c3e50;         /* Dark blue-gray color */
+    margin-bottom: 10px;    /* Space below the h1 */
+    font-weight: 700;       /* Bold font weight (700 = bold) */
+}
+
+/* 
+   Subtitle - Descriptive text under main heading
+*/
+.subtitle {
+    font-size: 1.2rem;      /* 1.2x root size (about 19px) */
+    color: #7f8c8d;         /* Medium gray color */
+    font-weight: 400;       /* Normal font weight */
+}
+
+
+/* ============================================
+   GAMES SECTION - List of Available Games
+   ============================================ */
+
+/* 
+   Games Section - Container for the games list
+*/
+.games-section {
+    margin-bottom: 40px;    /* Space below this section */
+}
+
+/* 
+   H2 - Section headings (second level heading)
+*/
+.games-section h2 {
+    font-size: 2rem;        /* 2x root size (32px) */
+    color: #2c3e50;         /* Same dark blue-gray as h1 */
+    margin-bottom: 20px;    /* Space below heading */
+    font-weight: 600;       /* Semi-bold weight */
+}
+
+/* 
+   Games List - Removes default list styling
+   list-style: none removes bullet points
+*/
+.games-list {
+    list-style: none;       /* No bullet points */
+    padding: 0;             /* No padding (we already removed in * selector, but being explicit) */
+}
+
+/* 
+   Game Item - Individual game in the list
+   Each game gets its own contained box
+*/
+.game-item {
+    background-color: #ecf0f1; /* Very light gray background */
+    margin-bottom: 15px;    /* Space between each game item */
+    padding: 20px;          /* Space inside each game box */
+    border-radius: 6px;     /* Rounded corners (smaller than container) */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* ^ Smooth animation for transform and shadow over 0.2 seconds */
+}
+
+/* 
+   Game Item Hover Effect - What happens when you mouse over a game
+   :hover is a pseudo-class that activates on mouse over
+*/
+.game-item:hover {
+    transform: translateY(-3px); /* Moves the item up by 3px */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* ^ Larger shadow on hover: 0px horizontal, 4px down, 12px blur, 15% black */
+}
+
+/* 
+   Game Link - The clickable game title
+   display: block makes it take full width of parent
+*/
+.game-link {
+    display: block;         /* Takes full width, allows padding to work better */
+    font-size: 1.3rem;      /* Larger text (1.3x root = about 21px) */
+    color: #3498db;         /* Blue color for links */
+    text-decoration: none;  /* Removes underline from link */
+    font-weight: 600;       /* Semi-bold */
+    margin-bottom: 8px;     /* Space below the link */
+    transition: color 0.2s ease; /* Smooth color change on hover */
+}
+
+/* 
+   Game Link Hover - Link color change on hover
+*/
+.game-link:hover {
+    color: #2980b9;         /* Darker blue on hover */
+}
+
+/* 
+   Game Description - Small text under each game title
+*/
+.game-description {
+    display: block;         /* Takes full width */
+    font-size: 0.95rem;     /* Slightly smaller than base text */
+    color: #7f8c8d;         /* Medium gray */
+    font-style: italic;     /* Italicized text */
+}
+
+
+/* ============================================
+   DIVIDER - Horizontal Line Between Sections
+   ============================================ */
+
+/* 
+   Divider - Visual separator between sections
+   HR = Horizontal Rule
+*/
+.divider {
+    border: none;           /* Removes default border */
+    border-top: 2px solid #dfe6e9; /* Top border: 2px thick, solid, light gray */
+    margin: 40px 0;         /* Space above and below (40px top/bottom, 0 left/right) */
+}
+
+
+/* ============================================
+   INSTRUCTIONS SECTION - Game Explanations
+   ============================================ */
+
+/* 
+   Instructions Section - Container for game instructions
+*/
+.instructions-section {
+    margin-bottom: 40px;    /* Space below this section */
+}
+
+/* 
+   Instructions Section H2 - "Spielanleitung" heading
+*/
+.instructions-section h2 {
+    font-size: 2rem;        /* Same size as games section heading */
+    color: #2c3e50;         /* Dark blue-gray */
+    margin-bottom: 25px;    /* Space below heading */
+    font-weight: 600;       /* Semi-bold */
+}
+
+/* 
+   Instruction Item - Each game's instruction block
+*/
+.instruction-item {
+    margin-bottom: 25px;    /* Space between each instruction */
+    padding-bottom: 20px;   /* Space inside, at the bottom */
+    border-bottom: 1px solid #ecf0f1; /* Thin bottom border for separation */
+}
+
+/* 
+   Removes border from last instruction item
+   :last-child targets the last element in a group
+*/
+.instruction-item:last-child {
+    border-bottom: none;    /* No border on the last item */
+    padding-bottom: 0;      /* No padding on the last item */
+}
+
+/* 
+   H3 - Individual game name in instructions
+*/
+.instruction-item h3 {
+    font-size: 1.4rem;      /* Medium-large heading */
+    color: #34495e;         /* Darker gray-blue */
+    margin-bottom: 10px;    /* Space below heading */
+    font-weight: 600;       /* Semi-bold */
+}
+
+/* 
+   Instruction Paragraph - The explanation text
+*/
+.instruction-item p {
+    font-size: 1rem;        /* Base font size */
+    color: #555;            /* Medium-dark gray for body text */
+    line-height: 1.7;       /* Generous line spacing for readability */
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN - Mobile Devices
+   ============================================ */
+
+/* 
+   Media Query - Styles that only apply when screen is 768px or smaller
+   This makes the site look good on tablets and phones
+*/
+@media (max-width: 768px) {
+    
+    /* 
+       Reduce container padding on small screens
+       Gives more content space on mobile
+    */
+    .container {
+        padding: 20px;      /* Less padding on mobile */
+    }
+    
+    /* 
+       Smaller heading on mobile devices
+    */
+    .header h1 {
+        font-size: 2rem;    /* Reduce from 2.5rem to 2rem */
+    }
+    
+    /* 
+       Smaller subtitle on mobile
+    */
+    .subtitle {
+        font-size: 1rem;    /* Reduce from 1.2rem to 1rem */
+    }
+    
+    /* 
+       Smaller section headings on mobile
+    */
+    .games-section h2,
+    .instructions-section h2 {
+        font-size: 1.6rem;  /* Reduce from 2rem to 1.6rem */
+    }
+    
+    /* 
+       Smaller game links on mobile
+    */
+    .game-link {
+        font-size: 1.1rem;  /* Reduce from 1.3rem to 1.1rem */
+    }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schere Stein Papier - Khaedus Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .choice-button {
+            padding: 20px 40px;
+            font-size: 2rem;
+            background-color: #ecf0f1;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .choice-button:hover {
+            background-color: #3498db;
+            transform: scale(1.1);
+        }
+        
+        .result {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-height: 40px;
+        }
+        
+        .score {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .score-item {
+            padding: 15px 25px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <h1>Schere Stein Papier</h1>
+            <p>Wähle deine Waffe!</p>
+            
+            <div class="choices">
+                <button class="choice-button" onclick="play('✂️')">✂️</button>
+                <button class="choice-button" onclick="play('🪨')">🪨</button>
+                <button class="choice-button" onclick="play('📄')">📄</button>
+            </div>
+            
+            <div id="result" class="result"></div>
+            
+            <div class="score">
+                <div class="score-item">Du: <span id="playerScore">0</span></div>
+                <div class="score-item">Computer: <span id="computerScore">0</span></div>
+                <div class="score-item">Unentschieden: <span id="tieScore">0</span></div>
+            </div>
+            
+            <button onclick="resetScore()" class="game-button" style="margin-top: 20px; padding: 10px 30px; font-size: 1rem; background-color: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer;">Punktzahl zurücksetzen</button>
+            
+            <a href="index.html" class="back-link">← Zurück zur Spielesammlung</a>
+        </div>
+    </div>
+    
+    <script>
+        let playerScore = 0;
+        let computerScore = 0;
+        let tieScore = 0;
+        
+        const choices = ['✂️', '🪨', '📄'];
+        const names = {'✂️': 'Schere', '🪨': 'Stein', '📄': 'Papier'};
+        
+        function play(playerChoice) {
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            const resultEl = document.getElementById('result');
+            
+            let result = '';
+            
+            if (playerChoice === computerChoice) {
+                result = `Unentschieden! Beide haben ${names[playerChoice]} gewählt.`;
+                resultEl.style.color = '#7f8c8d';
+                tieScore++;
+                document.getElementById('tieScore').textContent = tieScore;
+            } else if (
+                (playerChoice === '🪨' && computerChoice === '✂️') ||
+                (playerChoice === '✂️' && computerChoice === '📄') ||
+                (playerChoice === '📄' && computerChoice === '🪨')
+            ) {
+                result = `🎉 Du gewinnst! ${names[playerChoice]} schlägt ${names[computerChoice]}!`;
+                resultEl.style.color = '#27ae60';
+                playerScore++;
+                document.getElementById('playerScore').textContent = playerScore;
+            } else {
+                result = `😢 Du verlierst! ${names[computerChoice]} schlägt ${names[playerChoice]}!`;
+                resultEl.style.color = '#e74c3c';
+                computerScore++;
+                document.getElementById('computerScore').textContent = computerScore;
+            }
+            
+            resultEl.innerHTML = `Du: ${playerChoice} | Computer: ${computerChoice}<br>${result}`;
+        }
+        
+        function resetScore() {
+            playerScore = 0;
+            computerScore = 0;
+            tieScore = 0;
+            document.getElementById('playerScore').textContent = 0;
+            document.getElementById('computerScore').textContent = 0;
+            document.getElementById('tieScore').textContent = 0;
+            document.getElementById('result').textContent = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahlenratespiel - Khaedus Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .game-input {
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            margin: 10px;
+            width: 200px;
+        }
+        
+        .game-button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .game-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 30px;
+        }
+        
+        .attempts {
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <h1>Zahlenratespiel</h1>
+            <p>Errate die geheime Zahl zwischen 1 und 100!</p>
+            
+            <div style="margin-top: 30px;">
+                <input type="number" id="guessInput" class="game-input" placeholder="Deine Zahl" min="1" max="100">
+                <br>
+                <button onclick="checkGuess()" class="game-button">Raten!</button>
+                <button onclick="resetGame()" class="game-button" style="background-color: #95a5a6;">Neu starten</button>
+            </div>
+            
+            <div id="message" class="message"></div>
+            <div id="attempts" class="attempts"></div>
+            
+            <a href="index.html" class="back-link">← Zurück zur Spielesammlung</a>
+        </div>
+    </div>
+    
+    <script>
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attemptCount = 0;
+        let gameOver = false;
+        
+        function checkGuess() {
+            if (gameOver) return;
+            
+            const guess = parseInt(document.getElementById('guessInput').value);
+            const messageEl = document.getElementById('message');
+            const attemptsEl = document.getElementById('attempts');
+            
+            if (!guess || guess < 1 || guess > 100) {
+                messageEl.textContent = 'Bitte gib eine Zahl zwischen 1 und 100 ein!';
+                messageEl.style.color = '#e74c3c';
+                return;
+            }
+            
+            attemptCount++;
+            
+            if (guess === secretNumber) {
+                messageEl.textContent = `🎉 Richtig! Du hast die Zahl ${secretNumber} erraten!`;
+                messageEl.style.color = '#27ae60';
+                attemptsEl.textContent = `Du hast ${attemptCount} Versuch${attemptCount === 1 ? '' : 'e'} gebraucht!`;
+                gameOver = true;
+            } else if (guess < secretNumber) {
+                messageEl.textContent = '📈 Zu niedrig! Versuche es mit einer höheren Zahl.';
+                messageEl.style.color = '#f39c12';
+                attemptsEl.textContent = `Versuch ${attemptCount}`;
+            } else {
+                messageEl.textContent = '📉 Zu hoch! Versuche es mit einer niedrigeren Zahl.';
+                messageEl.style.color = '#f39c12';
+                attemptsEl.textContent = `Versuch ${attemptCount}`;
+            }
+            
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+        
+        function resetGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attemptCount = 0;
+            gameOver = false;
+            document.getElementById('message').textContent = '';
+            document.getElementById('attempts').textContent = '';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+        
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkGuess();
+            }
+        });
+        
+        document.getElementById('guessInput').focus();
+    </script>
+</body>
+</html>
